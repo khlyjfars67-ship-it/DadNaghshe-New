@@ -22,9 +22,7 @@ class BuildingCreate(BaseModel):
 class WarCreate(BaseModel):
     attacker: str
     defender: str
-
-
-@router.get("/status")
+    @router.get("/status")
 def game_status():
     return engine.get_status()
 
@@ -35,6 +33,8 @@ def create_player(data: PlayerCreate):
         raise HTTPException(400, "Player already exists")
 
     return {"message": "Player created"}
+
+
 @router.get("/players/{username}")
 def get_player(username: str):
     player = engine.get_player(username)
@@ -43,9 +43,7 @@ def get_player(username: str):
         raise HTTPException(404, "Player not found")
 
     return player
-
-
-@router.post("/build")
+    @router.post("/build")
 def build(data: BuildingCreate):
     result = engine.build(
         data.username,
