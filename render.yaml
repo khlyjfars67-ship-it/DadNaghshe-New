@@ -1,0 +1,17 @@
+services:
+  - type: web
+    name: dad-naghshe
+    runtime: python
+    buildCommand: pip install -r requirements.txt
+    startCommand: uvicorn app:app --host 0.0.0.0 --port $PORT
+    envVars:
+      - key: SECRET_KEY
+        generateValue: true
+      - key: DATABASE_PATH
+        value: /var/data/dadnaghshe.db
+      - key: CREATOR_USERNAME
+        sync: false
+    disk:
+      name: dad-naghshe-data
+      mountPath: /var/data
+      sizeGB: 1

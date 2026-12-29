@@ -1,39 +1,15 @@
-<!DOCTYPE html>
-<html lang="fa" dir="rtl">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>داد نقشه</title>
-    <link rel="stylesheet" href="/static/style.css">
-</head>
-<body>
-    <header>
-        <h1>داد نقشه</h1>
-        <p>بازی استراتژیک آنلاین</p>
-    </header>
-
-    <main>
-        <section class="panel">
-            <h2>وضعیت بازی</h2>
-            <p id="status">در حال اتصال...</p>
-        </section>
-
-        <section class="panel">
-            <h2>سازنده بازی</h2>
-            <p id="creator">در حال دریافت اطلاعات...</p>
-        </section>
-    </main>
-
-    <script src="/static/game.js"></script>
-    <script>
-        fetch("/api/creator")
-            .then(response => response.json())
-            .then(data => {
-                document.getElementById("creator").textContent = data.creator;
-            })
-            .catch(() => {
-                document.getElementById("creator").textContent = "نامشخص";
-            });
-    </script>
-</body>
-</html>
+<!doctype html><html lang="fa" dir="rtl"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1"><title>داد نقشه</title>
+<link rel="stylesheet" href="/static/style.css"></head><body>
+<header><h1>داد نقشه</h1><p>بازی استراتژیک آنلاین</p><span id="creator"></span></header>
+<main>
+<section class="panel"><h2>وضعیت جهان</h2><p id="status">در حال اتصال...</p></section>
+<section class="panel"><h2>حساب کاربری</h2><input id="username" placeholder="نام کاربری"><input id="password" type="password" placeholder="رمز عبور (حداقل ۸ نویسه)">
+<button onclick="account('register')">ثبت‌نام</button><button onclick="account('login')">ورود</button><p id="accountMsg"></p></section>
+<section class="panel"><h2>انتخاب سرور و کشور</h2><select id="server"><option value="1">سرور ۱</option><option value="2">سرور ۲</option><option value="3">سرور ۳</option><option value="4">سرور ۴</option></select>
+<input id="country" placeholder="نام کشور"><button onclick="joinWorld()">ورود به جهان</button><button onclick="loadMe()">اطلاعات کشور من</button><pre id="me"></pre></section>
+<section class="panel"><h2>بازار تجهیزات</h2><button onclick="loadMarket()">نمایش بازار</button><div id="market"></div></section>
+<section class="panel"><h2>ساختمان‌ها</h2><button onclick="loadBuildings()">نمایش ساختمان‌ها</button><div id="buildings"></div></section>
+<section class="panel"><h2>کشورهای این سرور</h2><button onclick="loadPlayers()">نمایش کشورها</button><div id="players"></div></section>
+<section class="panel"><h2>اعلان جنگ</h2><input id="enemy" placeholder="نام کاربری دشمن"><button onclick="declareWar()">اعلان جنگ</button><p id="warMsg"></p></section>
+</main><script src="/static/game.js"></script></body></html>

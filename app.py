@@ -1,24 +1,18 @@
 from fastapi import FastAPI
 from fastapi.staticfiles import StaticFiles
 from fastapi.responses import FileResponse
-from game.api import router as game_router
+from game.api import router
+from game.db import init_db
 
-app = FastAPI(title="داد نقشه")
-
-CREATOR_NAME = "ابوالفضل دادستان"
-
-app.include_router(game_router)
-
+app = FastAPI(title="داد نقشه", version="1.0.0")
+init_db()
+app.include_router(router)
 app.mount("/static", StaticFiles(directory="static"), name="static")
 
-
 @app.get("/")
-def home():
+def index():
     return FileResponse("index.html")
 
-
-@app.get("/api/creator")
-def creator():
-    return {
-        "creator": CREATOR_NAME
-    }
+@app.get("/health")
+def health():
+    return {"ok": True, "game": "داد نقشه"}
