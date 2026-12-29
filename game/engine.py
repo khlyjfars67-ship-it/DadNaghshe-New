@@ -35,7 +35,8 @@ class GameEngine:
 
         if player["industry"] < industry_cost:
             return False
-                    player["money"] -= money_cost
+
+        player["money"] -= money_cost
         player["industry"] -= industry_cost
 
         self.buildings.setdefault(username, []).append(building)
