@@ -35,7 +35,7 @@ def create_player(data: PlayerCreate):
         raise HTTPException(400, "Player already exists")
 
     return {"message": "Player created"}
-    @router.get("/players/{username}")
+@router.get("/players/{username}")
 def get_player(username: str):
     player = engine.get_player(username)
 
