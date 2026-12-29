@@ -43,7 +43,7 @@ def get_player(username: str):
         raise HTTPException(404, "Player not found")
 
     return player
-    @router.post("/build")
+@router.post("/build")
 def build(data: BuildingCreate):
     result = engine.build(
         data.username,
