@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>داد نقشه</title>
+    <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+    <header>
+        <h1>داد نقشه</h1>
+        <p>بازی استراتژیک آنلاین</p>
+    </header>
+
+    <main>
+        <section class="panel">
+            <h2>وضعیت بازی</h2>
+            <p id="status">در حال اتصال...</p>
+        </section>
+
+        <section class="panel">
+            <h2>سازنده بازی</h2>
+            <p id="creator">در حال دریافت اطلاعات...</p>
+        </section>
+    </main>
+
+    <script src="/static/game.js"></script>
+    <script>
+        fetch("/api/creator")
+            .then(response => response.json())
+            .then(data => {
+                document.getElementById("creator").textContent = data.creator;
+            })
+            .catch(() => {
+                document.getElementById("creator").textContent = "نامشخص";
+            });
+    </script>
+</body>
+</html>
